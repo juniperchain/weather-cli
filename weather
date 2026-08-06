@@ -1,0 +1,9 @@
+#!/bin/sh
+# 10 minute cache, quiet outside the CLI
+set -eu
+C="${XDG_CACHE_HOME:-$HOME/.cache}/weather.txt"
+T=600
+if [ ! -f "$C" ] || [ $(( $(date +%s) - $(stat -c %Y "$C") )) -gt $T ]; then
+  curl -s "wttr.in/?format=3" > "$C" || exit 1
+fi
+cat "$C"
