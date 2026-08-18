@@ -7,3 +7,4 @@ if [ ! -f "$C" ] || [ $(( $(date +%s) - $(stat -c %Y "$C") )) -gt $T ]; then
   curl -s "wttr.in/?format=3" > "$C" || exit 1
 fi
 cat "$C"
+
